@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07091d">
+  <meta name="description" content="KITHLY — Connect, create and share.">
+  <link rel="icon" type="image/png" href="assets/kithly-logo.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>KITHLY — Connect beyond limits</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Kithly home"><img src="assets/kithly-logo.png" alt="Kithly logo"><span>KITHLY</span></a>
+    <label class="search"><span>⌕</span><input id="searchInput" placeholder="Search people and posts" autocomplete="off"></label>
+    <div class="top-actions"><button id="authOpen" class="outline">Log in</button><button id="signupOpen" class="primary">Join Kithly</button></div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="side-brand"><img src="assets/kithly-logo.png" alt=""><div><b>KITHLY</b><small>Connect beyond limits</small></div></div>
+      <nav>
+        <button class="nav-item active" data-view="feed">⌂ <span>Home feed</span></button>
+        <button class="nav-item" data-view="explore">⌕ <span>Explore</span></button>
+        <button class="nav-item" data-view="profile">◎ <span>My profile</span></button>
+      </nav>
+      <div class="side-note"><b>Your world. Your people.</b><p>Share moments, ideas and creativity with the Kithly community.</p></div>
+      <small class="muted">KITHLY © 2026</small>
+    </aside>
+
+    <section class="content">
+      <div class="welcome">
+        <div><p class="eyebrow">YOUR COMMUNITY STARTS HERE</p><h1>Connect beyond limits.</h1><p class="sub">Discover people, share your moments and find your community.</p></div>
+        <img src="assets/kithly-logo.png" alt="" class="hero-logo">
+      </div>
+
+      <section class="composer card" id="composer">
+        <div class="composer-head"><div class="avatar">K</div><textarea id="postText" rows="2" placeholder="What would you like to share?"></textarea></div>
+        <div class="composer-bottom"><label class="file-label">＋ Add photo/video<input id="mediaInput" type="file" accept="image/*,video/*" hidden></label><span id="mediaName" class="muted">Be kind. Share responsibly.</span><button id="publishBtn" class="primary">Publish</button></div>
+        <div id="mediaPreview" class="media-preview"></div>
+      </section>
+
+      <div class="feed-heading"><div><p class="eyebrow">KITHLY COMMUNITY</p><h2 id="viewTitle">Your feed</h2></div><button id="refreshBtn" class="outline">Refresh</button></div>
+      <div id="status" class="status">Connect your Kithly account to start sharing.</div>
+      <div id="feed" class="feed"></div>
+    </section>
+
+    <aside class="rightbar">
+      <div class="card join-card"><img src="assets/kithly-logo.png" alt=""><h3>A new space to belong.</h3><p>Create your profile and start connecting with people around the world.</p><button class="primary full" id="rightSignup">Create account</button></div>
+      <div class="card rules"><h3>Community values</h3><p>Respect people. Protect privacy. Share authentic content. Report harmful or misleading posts.</p></div>
+    </aside>
+  </main>
+
+  <dialog id="authDialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <div class="dialog-logo"><img src="assets/kithly-logo.png" alt=""><b>KITHLY</b></div>
+    <h2 id="authTitle">Welcome back</h2><p class="muted" id="authHint">Log in to your Kithly account.</p>
+    <form id="authForm">
+      <label id="nameWrap" class="field hidden">Display name<input id="displayName" maxlength="40" placeholder="Your name"></label>
+      <label class="field">Email<input id="email" type="email" required placeholder="you@example.com"></label>
+      <label class="field">Password<input id="password" type="password" required minlength="8" placeholder="At least 8 characters"></label>
+      <button class="primary full" id="authSubmit" type="submit">Log in</button>
+    </form>
+    <p class="switch-auth" id="switchAuth">New to Kithly? <button type="button" class="text-button">Create an account</button></p>
+    <p id="authMessage" class="form-message"></p>
+  </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
