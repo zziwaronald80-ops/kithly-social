@@ -33,8 +33,7 @@ $("authOpen").addEventListener("click",async()=>{if(currentUser&&db){await db.au
 async function loadPosts(){
  const feed=$("feed");feed.innerHTML="";
  if(!db){feed.innerHTML='<article class="card post"><b>Welcome to Kithly.</b><p class="muted">Your social feed will appear here after Supabase is connected. The uploaded Kithly logo is already installed.</p></article>';return}
- const {data,error}=await db.from("posts").select("id,content,media_url,media_type,created_at,profiles(display_name,username)").order("created_at",{ascending:false}).limit(40);
- if(error){setStatus("Could not load posts: "+error.message);return}
+const {data,error}=await db.from("posts").select("id,content,media_url,media_type,created_at,profiles!posts_user_id_fkey(display_name,username)").order("created_at",{ascending:false});
  if(!data.length){feed.innerHTML='<article class="card post">No posts yet. Be the first to share something.</article>';return}
  data.forEach(p=>feed.append(renderPost(p)));
 }
